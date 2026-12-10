@@ -315,11 +315,13 @@ Use the official publications and applicable authority guidance as the controlli
 
 ## Disclaimer
 
-This repository is an independent educational and engineering reference. It is **not published, approved, endorsed, or maintained by RTCA, EUROCAE, the FAA, EASA, or any other certification authority**.
+This repository is intended for educational, learning, and engineering reference purposes. The information, explanations, examples, and documentation templates provided here are intended to support technical understanding and documentation preparation.
 
-The templates and explanations are provided as general reference material. They do not constitute the official DO-178C standard, regulatory advice, an approved means of compliance, or a declaration of certification compliance. Do not use a template on a certification project without reviewing it against the official standard, applicable authority guidance, project requirements, and approved plans.
+All materials should be independently reviewed and adapted according to the requirements, standards, guidelines, and procedures applicable to the intended project or application. They should not be considered a substitute for official technical documentation, applicable regulations, or professional engineering judgment.
 
-Do not upload copyrighted standards, confidential customer information, proprietary project records, export-controlled information, or other restricted material unless you are authorized to do so.
+Users are responsible for ensuring that any material they use, modify, or distribute is accurate, appropriate, and authorized for its intended purpose.
+
+Do not upload confidential, proprietary, copyrighted, or otherwise restricted information without appropriate authorization.
 
 ---
 
