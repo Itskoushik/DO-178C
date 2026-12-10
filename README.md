@@ -1,326 +1,248 @@
-DO-178C
+<div align="center">DO-178C
 Software Considerations in Airborne Systems and Equipment Certification
-<p align="center">
-  <strong>A Technical Reference &amp; Documentation Library</strong>
-</p><p align="center">
-  <a href="#1-do-178c-overview">📘 DO-178C OVERVIEW</a>
-  &nbsp; | &nbsp;
-  <a href="#2-documentation-library">📂 DOCUMENTATION LIBRARY</a>
-</p>About This Repository
-Welcome to the DO-178C Reference Repository.
+A technical reference and documentation-template library for airborne software assurance
+<p>
+  <a href="#do-178c-overview"><img alt="DO-178C overview" src="https://img.shields.io/badge/01-DO--178C%20OVERVIEW-163A5F?style=for-the-badge"></a>
+  <a href="#documentation-library"><img alt="Documentation library" src="https://img.shields.io/badge/02-DOCUMENTATION%20LIBRARY-287A65?style=for-the-badge"></a>
+</p>
+Purpose · DAL / Software Levels · Life-Cycle Processes · Templates · References
+</div>Purpose
+This repository is a structured learning and engineering reference for RTCA DO-178C, Software Considerations in Airborne Systems and Equipment Certification. It brings together concise technical explanations and reusable starting-point templates for software planning, development, verification, configuration management, quality assurance, and certification-related life-cycle data.
 
-This repository is intended to be a structured technical reference and documentation library for understanding the software life-cycle processes and evidence associated with RTCA DO-178C — Software Considerations in Airborne Systems and Equipment Certification.
+The repository is organized into two main sections:
+Section	What it contains
+DO-178C Overview	Purpose and scope, software levels, life-cycle processes, verification concepts, and related guidance.
+Documentation Library	Reusable document templates, checklists, example records, and guidance for adapting them to a project.
 
-It brings together introductory material, Design Assurance Level (DAL) references, software life-cycle concepts, reusable documentation templates, verification guidance, and supporting engineering resources.
-Repository Objectives
-- Understand the purpose, structure, and key concepts of DO-178C.
-- Learn how Design Assurance Levels (DAL A–E) relate to software failure conditions.
-- Understand the planning, development, and integral software life-cycle processes.
-- Explore commonly used software life-cycle data and documentation.
-- Maintain reusable templates for project-specific adaptation.
-- Reference verification, configuration management, and quality assurance practices.
-Scope note: This repository is a learning and engineering reference. It does not establish that a product or project is compliant with DO-178C. Applicability, DAL, objectives, plans, and evidence must be determined for each project using its system safety assessment and certification basis.
 
-1. DO-178C Overview
-Back to top
-1.1 What is DO-178C?
-DO-178C — Software Considerations in Airborne Systems and Equipment Certification is guidance published by RTCA in 2011. It describes software life-cycle processes and objectives used to provide assurance for software intended for airborne systems and equipment.
+Scope note: DO-178C addresses software intended for airborne systems and equipment. A ground-based test system, maintenance tool, or manufacturing test application is not automatically airborne software under DO-178C. Whether DO-178C objectives or DO-330 tool-qualification considerations apply depends on the system context, intended use, certification basis, and the credit claimed for the tool. See Tool considerations.
 
-It provides a framework for planning, developing, verifying, and controlling airborne software, and for producing the life-cycle data needed to demonstrate that the applicable objectives have been satisfied.
+01 · DO-178C Overview
+<a id="do-178c-overview"></a>
+What is DO-178C?
+DO-178C is the RTCA document titled Software Considerations in Airborne Systems and Equipment Certification. It provides software life-cycle objectives, activities, and guidance used to demonstrate that software in airborne systems and equipment performs its intended function with an appropriate level of confidence in safety.
 
-The main goal is to provide confidence that the software performs its intended functions and that errors introduced during the software life cycle are identified and addressed.
-Key Areas
-- Software planning
-- Software requirements development
-- Software design
-- Software implementation
-- Software verification
-- Software configuration management
-- Software quality assurance
-- Certification coordination and supporting evidence
-1.2 Software Life-Cycle Overview
-The following is a simplified view of how system requirements are allocated to software and developed into verified software. Actual project processes and data relationships are defined in the approved plans.
-System Requirements and Safety Assessment
-                    |
-                    v
-          High-Level Requirements
-                    |
-                    v
-           Software Architecture
-          and Low-Level Requirements
-                    |
-                    v
-              Source Code
-                    |
-                    v
-          Integration and Testing
-                    |
-                    v
-        Verification and Analysis
-                    |
-                    v
-      Traceable Verification Evidence
-                    |
-                    v
-       Certification Data and Summary
-1.3 Design Assurance Levels (DAL)
-DO-178C uses five Design Assurance Levels. The software level is determined by the system safety assessment, based on the failure condition to which software failure could contribute. The software development team should not select a DAL independently of that assessment.
-DAL	Failure Condition	Relative Assurance Rigor
+RTCA published DO-178C on December 13, 2011. The FAA identifies AC 20-115D as an active advisory circular recognizing DO-178C and the associated software supplements as an acceptable means—but not the only means—of showing compliance with applicable airworthiness regulations for airborne software. An advisory circular is guidance; it is not itself a regulation.
+What the guidance addresses
+- Planning the software life cycle and the means of compliance.
+- Developing and controlling high-level and low-level software requirements.
+- Designing, implementing, and integrating software.
+- Verifying requirements, design, source code, and executable software.
+- Managing software configuration and life-cycle data.
+- Assuring that planned processes are followed and recorded.
+- Preparing evidence to support certification activities.
+Design Assurance Levels (Software Levels)
+DO-178C uses the concept of a software level. It is commonly discussed alongside the term Design Assurance Level (DAL). The level reflects the severity of the aircraft failure condition that could result from anomalous software behaviour. The system safety assessment process determines the appropriate level; a software team should not select a level solely by preference.
+Level	Failure-condition classification	Relative assurance rigor
 A	Catastrophic	Highest
 B	Hazardous / Severe-Major	Very high
 C	Major	High
 D	Minor	Lower
-E	No Effect	No DO-178C software objectives
+E	No effect on aircraft operational capability or pilot workload	No DO-178C objectives apply to Level E software
 
 
-DAL A — Catastrophic
-Software failure could contribute to a catastrophic aircraft failure condition. DAL A has the most demanding set of applicable objectives and verification activities. Structural coverage includes Modified Condition/Decision Coverage (MC/DC).
-DAL B — Hazardous / Severe-Major
-Software failure could contribute to a hazardous or severe-major aircraft failure condition. DAL B requires a rigorous set of development and verification activities. Structural coverage includes decision coverage.
-DAL C — Major
-Software failure could contribute to a major aircraft failure condition. DAL C requires a structured development and verification process. Structural coverage includes statement coverage.
-DAL D — Minor
-Software failure could contribute to a minor aircraft failure condition. Fewer objectives apply than at DAL A, B, or C. DO-178C does not specify a structural coverage objective for DAL D.
-DAL E — No Effect
-Software failure has no effect on aircraft safety. DO-178C software life-cycle objectives do not apply to DAL E software.
-Important: The table is an introductory summary. The applicable objectives, independence requirements, and verification activities must be determined from the official DO-178C objective tables and the project's approved plans.
-
-1.4 Software Life-Cycle Processes
-DO-178C organizes the software life cycle into three broad process groups:
-Process Group	Purpose
-Planning Process	Defines the software life-cycle activities, standards, methods, and means of compliance.
-Development Process	Covers requirements development, software design, and implementation.
-Integral Processes	Provide verification, configuration management, quality assurance, and certification liaison throughout the life cycle.
-
-
-Integral Processes
-1. Software Verification: Reviews, analyses, and tests that provide evidence that the software outputs satisfy their requirements and applicable objectives.
-2. Software Configuration Management: Identifies and controls software life-cycle data, baselines, changes, and releases.
-3. Software Quality Assurance: Provides assurance that the planned processes and standards are followed and that required records are produced.
-4. Certification Liaison: Coordinates certification-related communication, reviews, and delivery of compliance data.
-1.5 Core Planning Documents
-The following plans are commonly used to describe how a project will meet its applicable software life-cycle objectives:
-Acronym	Document	Purpose
-PSAC	Plan for Software Aspects of Certification	Describes the software, applicable standards, software level, life-cycle approach, and proposed means of compliance.
-SDP	Software Development Plan	Defines the software development life cycle, methods, standards, and activities.
-SVP	Software Verification Plan	Defines verification methods, activities, responsibilities, and evidence.
-SCMP	Software Configuration Management Plan	Defines configuration identification, baselines, change control, and release management.
-SQAP	Software Quality Assurance Plan	Defines quality assurance activities, responsibilities, and records.
-
-
-The exact content and applicability of planning data depend on the project's scope, software level, and certification approach.
-1.6 Software Verification
-Verification provides evidence that software life-cycle outputs satisfy their requirements and applicable DO-178C objectives. Verification activities may include:
-- Requirements reviews and analyses
-- Software design reviews and analyses
-- Source code reviews and analyses
-- Requirements-based testing
-- Integration testing
-- Structural coverage analysis, where applicable
-- Data coupling and control coupling analysis, where applicable
-- Review of verification results and resolution of discrepancies
-1.7 Structural Coverage
-Structural coverage analysis assesses whether the software structure has been exercised during requirements-based testing. The commonly referenced coverage objectives are:
-DAL	Structural Coverage Objective
+As the software level becomes more critical, the applicable objectives, independence expectations, and required evidence increase. The project must use the applicable DO-178C objective tables and its approved certification approach to determine the exact activities and data required.
+Structural coverage objectives by software level
+Structural coverage analysis evaluates whether the software structure has been exercised by requirements-based tests. The commonly cited coverage objectives are:
+Software level	Structural coverage objective
 A	Modified Condition/Decision Coverage (MC/DC)
-B	Decision Coverage
-C	Statement Coverage
-D	No structural coverage objective specified
-E	No DO-178C objectives
+B	Decision coverage
+C	Statement coverage
+D	No structural coverage objective specified by DO-178C
+E	No DO-178C objectives apply
 
 
-Structural coverage does not replace requirements-based testing. Any uncovered code must be assessed and dispositioned in accordance with the applicable objectives and project plans.
-1.8 Stages of Involvement (SOI)
-Certification authority involvement is commonly organized around four review stages:
-Stage	Common Description
-SOI #1	Planning Review
-SOI #2	Development Review
-SOI #3	Verification Review
-SOI #4	Certification Review
+Coverage results do not replace requirements-based testing. Any uncovered structure must be assessed and dispositioned in accordance with the applicable objectives and project plans. Additional analysis may be needed where the object code is not fully represented by the source code.
+Software Life-Cycle Processes
+DO-178C addresses software planning and development together with integral processes that provide assurance and control throughout the life cycle.
+Process area	Main purpose	Typical activities / outputs
+Planning	Define the life-cycle approach, standards, methods, and data to be produced.	PSAC and software life-cycle plans; development and verification standards.
+Software development	Develop software from allocated system requirements.	High-level requirements, software architecture, low-level requirements, source code, integration.
+Software verification	Provide evidence that the software life-cycle outputs satisfy their requirements and applicable objectives.	Reviews, analyses, requirements-based tests, test results, coverage analysis where applicable.
+Software configuration management	Identify, control, track, and preserve software and life-cycle data.	Configuration identification, baselines, change control, problem reporting, configuration status records.
+Software quality assurance	Provide assurance that the approved processes and plans are followed.	Process audits, compliance records, reviews, non-compliance tracking.
+Certification liaison	Coordinate certification-related communication and evidence.	Certification data coordination and responses to authority or applicant review findings.
 
 
-The reviews examine project plans and life-cycle evidence at relevant points in the project. The review approach and authority involvement are established for the particular certification programme.
-1.9 Related Standards and Supplements
-Document	General Scope
-DO-178C	Software considerations in airborne systems and equipment certification
-DO-330	Software Tool Qualification Considerations
-DO-331	Model-Based Development and Verification Supplement to DO-178C and DO-278A
-DO-332	Object-Oriented Technology and Related Techniques Supplement to DO-178C and DO-278A
-DO-333	Formal Methods Supplement to DO-178C and DO-278A
-DO-254	Design Assurance Guidance for Airborne Electronic Hardware
-DO-160	Environmental Conditions and Test Procedures for Airborne Equipment
+Software development and verification flow
+System and Safety Processes
+            |
+            v
+  Software Planning (PSAC and plans)
+            |
+            v
+   High-Level Requirements
+            |
+            v
+   Software Architecture /
+   Low-Level Requirements
+            |
+            v
+       Source Code
+            |
+            v
+       Integration
+            |
+            v
+ Requirements-Based Verification
+     Reviews / Analyses / Tests
+            |
+            v
+ Verification Results and Evidence
+            |
+            v
+ Configuration, Quality Assurance,
+ and Certification Data
+The diagram is a simplified orientation aid. Actual project life cycles can be iterative, and the approved plans define the project's transitions, activities, and data.
+Core Planning Documents
+The following plans are commonly used to define how the project will satisfy applicable software life-cycle objectives:
+Acronym	Document name	Main purpose
+PSAC	Plan for Software Aspects of Certification	Describes the software, proposed software level, life-cycle approach, applicable guidance, and means of showing compliance.
+SDP	Software Development Plan	Defines the software development life-cycle activities, methods, and standards.
+SVP	Software Verification Plan	Defines verification methods, activities, responsibilities, and environments.
+SCMP	Software Configuration Management Plan	Defines configuration identification, baselines, change control, problem reporting, and records.
+SQAP	Software Quality Assurance Plan	Defines how software quality assurance activities and records will be performed.
 
 
-These documents have different scopes. Their applicability should be evaluated against the system, software, hardware, and certification objectives of the project.
-2. Documentation Library
-Back to top
-
-This section is the catalogue for reusable documentation templates and reference materials. Templates will be added as they are prepared and reviewed.
-
-Template formats: Editable DOCX documents, XLSX workbooks, and supporting Markdown guidance where appropriate.
-2.1 Planning Documents
-Document	Description	Template
-PSAC	Describes the overall software certification approach and proposed means of compliance.	Coming soon
-SDP	Defines software development processes, methods, standards, and activities.	Coming soon
-SVP	Defines software verification activities, methods, responsibilities, and evidence.	Coming soon
-SCMP	Defines configuration identification, baselines, change control, and releases.	Coming soon
-SQAP	Defines software quality assurance activities and records.	Coming soon
-
-
-2.2 Development Documents
-Document	Description	Template
-Software Requirements Data	Captures high-level and low-level software requirements and related data.	Coming soon
-Software Design Description	Describes software architecture, components, interfaces, and detailed design as applicable.	Coming soon
-Software Coding Standards	Defines project coding rules, restrictions, and conventions.	Coming soon
-Requirements Review Checklist	Supports review of requirements for correctness, consistency, completeness, and verifiability.	Coming soon
-Design Review Checklist	Supports review of software architecture and design data.	Coming soon
-Code Review Checklist	Supports review of source code against requirements and coding standards.	Coming soon
+The plans are related and should be consistent with each other. Their content and the required supporting standards and data depend on the software level, project context, and agreed certification approach.
+Verification: key concepts
+Verification is broader than executing tests. Depending on the applicable objectives, it can include:
+- Reviews: examination of requirements, design, source code, and life-cycle data.
+- Analyses: evaluation of properties such as correctness, consistency, compliance, and coverage.
+- Requirements-based testing: demonstrating required behaviour using defined inputs, expected results, and pass/fail criteria.
+- Integration testing: verifying software components and their interfaces in the integrated environment.
+- Structural coverage analysis: evaluating statement, decision, or MC/DC coverage as applicable.
+- Data and control coupling analysis: examining interactions between software components where required.
+Test cases and procedures should be traceable to the requirements they verify. Results should identify the software version, configuration, test environment, actual outcomes, anomalies, and supporting evidence.
+Stages of Involvement (SOI)
+Four Stages of Involvement are commonly used as review milestones when assessing a DO-178C project:
+Stage	Common name	Typical review focus
+SOI #1	Planning	Plans, standards, and proposed means of compliance.
+SOI #2	Development	Requirements, design, implementation, and development evidence.
+SOI #3	Verification	Verification cases, procedures, results, analyses, and coverage evidence.
+SOI #4	Final / Certification	Completion of life-cycle data, open problem reports, and final compliance evidence.
 
 
-2.3 Verification Documents
-Document	Description	Template
-Software Verification Plan	Defines the overall verification strategy and activities.	Coming soon
-Test Case Specification	Defines test cases, inputs, expected results, and pass/fail criteria.	Coming soon
-Test Procedure	Provides repeatable instructions for performing verification tests.	Coming soon
-Test Results Report	Records execution details, actual results, status, and supporting evidence.	Coming soon
-Requirements Traceability Matrix	Records traceability between requirements and relevant development and verification data.	Coming soon
-Structural Coverage Report	Records applicable structural coverage analysis and disposition of uncovered structure.	Coming soon
-Verification Review Report	Records verification reviews, findings, and closure status.	Coming soon
-Verification Summary	Summarizes verification activities and results for a defined scope.	Coming soon
+The timing, scope, and conduct of reviews depend on the certification authority, project, and applicable guidance. The table is an orientation summary, not a replacement for the authority's procedures or project agreements.
+Tool qualification and DO-330
+DO-330 – Software Tool Qualification Considerations provides guidance for qualifying software tools when qualification is required by the project's tool-use assessment. Tool qualification is not automatic for every tool used on a project. The assessment depends on how the tool is used, whether its output is independently verified, and whether an error could introduce or fail to detect an error in the airborne software or its verification evidence.
+
+For a ground-based test system or automated verification tool, do not assume that DO-178C or DO-330 applies—or that it does not apply—based only on the fact that the tool operates on the ground. Document the intended use, the verification credit claimed, the consequence of tool error, and the project's agreed tool assessment.
+Related RTCA documents
+Document	Subject	Relationship
+DO-330	Software Tool Qualification Considerations	Guidance for software tool qualification, when applicable.
+DO-331	Model-Based Development and Verification Supplement	Supplements DO-178C when applicable model-based techniques are used.
+DO-332	Object-Oriented Technology and Related Techniques Supplement	Supplements DO-178C for applicable object-oriented technologies and techniques.
+DO-333	Formal Methods Supplement	Supplements DO-178C when applicable formal methods are used.
+DO-248C	Supporting Information for DO-178C and DO-278A	Supporting information, FAQs, and rationale.
+DO-254	Design Assurance Guidance for Airborne Electronic Hardware	Addresses airborne electronic hardware assurance; it is not a software supplement to DO-178C.
+DO-160	Environmental Conditions and Test Procedures for Airborne Equipment	Addresses environmental qualification testing of airborne equipment; it is not a software life-cycle standard.
 
 
-2.4 Configuration Management Documents
-Document	Description	Template
-Configuration Index	Identifies the configuration items and versions included in a controlled baseline or delivery.	Coming soon
-Change Request	Records a proposed change, its rationale, impact, review, and disposition.	Coming soon
-Problem Report	Records a problem or discrepancy, its analysis, corrective action, and closure.	Coming soon
-Configuration Status Record	Tracks configuration item versions, changes, and status.	Coming soon
-Software Release Record	Records the contents and approval of a software release.	Coming soon
+02 · Documentation Library
+<a id="documentation-library"></a>
+
+This library is intended to provide editable starting-point templates and practical reference material for preparing and maintaining software life-cycle data. Templates will be added progressively and linked from the tables below.
+Important: DO-178C defines objectives and life-cycle data expectations; it does not prescribe one universal Word or Excel layout for every project. A document listed here may be a project-specific supporting artifact, a combined data item, or a convenient working form. Confirm applicability and content against the official standard, approved plans, contracts, and certification approach before using it on a project.
+
+Template status: Planned = not yet added · Available = file is present in this repository · Project-specific = include or tailor when required by the project.
+Planning
+Document	Purpose	Status
+Plan for Software Aspects of Certification (PSAC)	Defines the overall software certification approach and proposed means of compliance.	Planned
+Software Development Plan (SDP)	Defines development activities, methods, and standards.	Planned
+Software Verification Plan (SVP)	Defines verification activities, methods, responsibilities, and environments.	Planned
+Software Configuration Management Plan (SCMP)	Defines configuration control and records.	Planned
+Software Quality Assurance Plan (SQAP)	Defines software quality assurance activities and records.	Planned
 
 
-2.5 Quality Assurance Documents
-Document	Description	Template
-Software Quality Audit Report	Records quality assurance audit scope, results, findings, and actions.	Coming soon
-Process Compliance Checklist	Supports checks against approved plans, procedures, and standards.	Coming soon
-Quality Assurance Review Checklist	Supports review of required life-cycle data and records.	Coming soon
-Corrective Action Record	Tracks process non-compliances and corrective actions.	Coming soon
+Development
+Document / artifact	Purpose	Status
+Software Requirements Data	Captures high-level and low-level software requirements and applicable derived requirements.	Planned
+Software Design Description	Describes software architecture and detailed design information.	Planned
+Software Coding Standard	Defines language usage, coding rules, restrictions, and complexity guidance.	Planned
+Requirements Review Checklist	Supports review of requirements for correctness, completeness, consistency, and verifiability.	Planned
+Design Review Checklist	Supports review of architecture and detailed design.	Planned
+Source Code Review Checklist	Supports review against requirements and coding standards.	Planned
 
 
-2.6 Certification Documents
-Document	Description	Template
-Software Accomplishment Summary (SAS)	Summarizes the software, applicable level, life-cycle completion, and compliance status.	Coming soon
-Software Configuration Index	Identifies the software and life-cycle data submitted or delivered for a defined milestone.	Coming soon
-Certification Review Checklist	Supports preparation and review of certification data.	Coming soon
+Verification
+Document / artifact	Purpose	Status
+Verification Case Specification	Defines verification cases, inputs, expected results, and requirement links.	Planned
+Verification Procedure	Defines repeatable step-by-step execution instructions.	Planned
+Verification Results	Records actual results, pass/fail status, configuration, anomalies, and evidence.	Planned
+Requirements Traceability Matrix (RTM)	Tracks traceability between requirements and verification cases/results.	Planned
+Structural Coverage Analysis Report	Records applicable structural coverage analysis and disposition of uncovered code.	Planned
+Data / Control Coupling Analysis	Records applicable coupling analysis and verification evidence.	Planned
+Verification Review Checklist	Supports review of verification cases, procedures, results, and reports.	Planned
 
 
-2.7 Tool Qualification References
-Document	Description	Template
-Tool Assessment Record	Records tool usage, output reliance, and assessment of qualification needs.	Coming soon
-Tool Qualification Plan	Defines the planned qualification approach when qualification is required.	Coming soon
-Tool Qualification Results	Records qualification activities and results.	Coming soon
+Configuration management
+Document / artifact	Purpose	Status
+Software Configuration Index (SCI)	Identifies the software product and the applicable configuration items and versions.	Planned
+Change Request	Records a proposed change, its rationale, impact, review, and approval.	Planned
+Problem Report	Records a problem, affected configuration item, investigation, correction, and closure.	Planned
+Configuration Status Record	Tracks versions, baselines, changes, and implementation status.	Planned
+Software Release Record	Records the contents and identification of a released software baseline.	Project-specific
 
 
-Tool qualification is addressed by DO-330. Whether a particular tool requires qualification depends on its intended use and the applicable project objectives; not every development or test tool automatically requires qualification.
+Quality assurance
+Document / artifact	Purpose	Status
+SQA Audit Checklist	Supports checks of compliance with approved plans and standards.	Planned
+SQA Audit / Review Report	Records audit scope, findings, evidence, and corrective-action status.	Planned
+Process Compliance Record	Records monitoring of software life-cycle process compliance.	Planned
+Non-compliance / Corrective Action Record	Tracks process deviations and their resolution.	Planned
 
-3. Repository Structure
-The repository is organized by software life-cycle process so that related templates and guidance can be located easily.
+
+Certification data
+Document / artifact	Purpose	Status
+Software Accomplishment Summary (SAS)	Summarizes the software product, life-cycle activities, and compliance status at completion.	Planned
+Software Life-Cycle Data Index	Provides a project-specific index of required and submitted life-cycle data.	Project-specific
+
+
+Template design conventions
+Where applicable, templates in this repository will include:
+- Document title, identifier, revision, date, and status.
+- Revision history and change description.
+- Author, reviewer, and approval fields.
+- Purpose, scope, references, definitions, and abbreviations.
+- Applicable software level and objective references, where known.
+- Clear instructions for completion and project-specific tailoring.
+- Record of evidence, findings, deviations, and approval, where relevant.
+A blank template is not evidence that an objective has been satisfied. The project must complete, review, approve, control, and retain the applicable data in accordance with its approved plans.
+Repository structure
+The following is the intended organization. Directories and files will become active as templates and reference pages are added.
 DO-178C/
-│
 ├── README.md
-│
 ├── do178c/
 │   ├── overview.md
-│   ├── dal-levels.md
-│   ├── software-lifecycle.md
+│   ├── software-levels.md
+│   ├── life-cycle-processes.md
 │   ├── verification.md
-│   └── certification-process.md
-│
+│   └── related-guidance.md
 ├── documentation/
-│   ├── README.md
-│   │
 │   ├── planning/
-│   │   ├── PSAC/
-│   │   ├── SDP/
-│   │   ├── SVP/
-│   │   ├── SCMP/
-│   │   └── SQAP/
-│   │
 │   ├── development/
-│   │   ├── requirements/
-│   │   ├── design/
-│   │   └── coding-standards/
-│   │
 │   ├── verification/
-│   │   ├── test-plans/
-│   │   ├── test-cases/
-│   │   ├── test-procedures/
-│   │   ├── test-results/
-│   │   ├── traceability/
-│   │   └── coverage-analysis/
-│   │
 │   ├── configuration-management/
 │   ├── quality-assurance/
-│   ├── certification/
-│   └── tool-qualification/
-│
+│   └── certification/
 ├── examples/
-│
+│   └── README.md
 └── references/
-Folders and template links will become active as their contents are added to the repository.
-4. Template Preparation Guidelines
-Templates in this repository should be consistent, editable, and clearly identified as either blank templates or illustrative examples.
-Recommended Document Control Information
-Where appropriate, each document should include:
-1. Document title and unique document identifier
-2. Revision and date
-3. Revision history
-4. Author, reviewer, and approval fields
-5. Purpose and scope
-6. Applicable references
-7. Definitions and abbreviations
-8. Main technical content
-9. Applicable software level and objective references, where relevant
-10. Supporting records and appendices
-Template Quality Guidelines
-- Use clear, unambiguous, and reviewable wording.
-- Include editable placeholders and instructions for completion.
-- Identify project-specific information that must be supplied by the project team.
-- Distinguish mandatory project data from optional examples.
-- Reference the applicable DO-178C objectives accurately; do not assume every objective applies at every DAL.
-- Maintain revision history when templates are changed.
-- Do not present example content as approved project evidence.
-5. Reference Materials
-This section will contain supporting technical references and learning material.
-Resource	Description	Status
-DAL Reference	Overview of DAL A–E and their safety significance.	Planned
-DO-178C Objective Reference	Working index of software life-cycle objectives.	Planned
-Glossary	Common aviation software assurance terminology.	Planned
-Verification Reference	Guidance on reviews, analyses, testing, and coverage.	Planned
-SOI Review Reference	Overview of the four commonly used stages of involvement.	Planned
-DO-330 Tool Qualification Reference	Overview of tool assessment and qualification concepts.	Planned
+    └── README.md
+Authoritative references
+Use the official publications and applicable authority guidance as the controlling sources. Public summaries and this repository are learning aids; they do not replace the licensed standard or project-specific certification material.
+1. RTCA – DO-178C and software standards: RTCA DO-178() standards page. Provides the official publication context and links to DO-178C, DO-330, DO-331, DO-332, DO-333, and DO-248C.
+2. FAA – AC 20-115D: Airborne Software Development Assurance Using EUROCAE ED-12( ) and RTCA DO-178( ). The FAA page identifies AC 20-115D as active and describes it as an acceptable, but not exclusive, means of showing compliance with applicable airworthiness regulations for airborne software.
+3. FAA – Software and Airborne Electronic Hardware: FAA software regulations and guidance. Lists relevant FAA advisory circulars and orders.
+Reference check: The FAA AC 20-115D page and RTCA DO-178() page were checked on 10 December 2026. Always re-check the authority's current guidance and the project's certification basis before relying on a reference.
+Disclaimer
+This repository is an independent educational and engineering reference. It is not published, approved, endorsed, or maintained by RTCA, EUROCAE, the FAA, EASA, or any other certification authority.
 
+The templates and explanations are provided as general reference material. They do not constitute the official DO-178C standard, regulatory advice, an approved means of compliance, or a declaration of certification compliance. Do not use a template on a certification project without reviewing it against the official standard, applicable authority guidance, project requirements, and approved plans.
 
-External References
-- RTCA — Official Website
-- FAA — Advisory Circulars and Regulatory Guidance
-The official DO-178C document is commercially distributed by RTCA. Refer to the official publication and applicable authority guidance when preparing or approving project documentation.
-6. Disclaimer
-This repository is intended for educational, technical reference, and documentation preparation purposes.
+Do not upload copyrighted standards, confidential customer information, proprietary project records, export-controlled information, or other restricted material unless you are authorized to do so.
+<div align="center">DO-178C · SOFTWARE ASSURANCE · VERIFICATION · DOCUMENTATION
 
-The materials and templates provided here are not substitutes for the official RTCA DO-178C standard, applicable regulatory guidance, approved project plans, or certification authority agreements. They are not, by themselves, evidence of compliance or certification.
-
-Each project must determine its applicable software level, objectives, processes, verification activities, tool qualification needs, and required life-cycle data based on its system safety assessment and certification basis.
-7. Contributions
-Contributions that improve the accuracy, clarity, and usability of this repository are welcome.
-
-Before submitting changes:
-- Check technical statements against authoritative references.
-- Keep terminology and document naming consistent.
-- Preserve document revision history.
-- Identify illustrative examples clearly.
-- Avoid unsupported claims of regulatory compliance or certification.
-<p align="center">
-  <strong>DO-178C | SOFTWARE ASSURANCE | VERIFICATION | CERTIFICATION</strong>
-  <br />
-  A technical reference for the avionics software engineering community.
-</p>
+An organized reference for learning and engineering use.
+</div>
