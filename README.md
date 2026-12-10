@@ -202,7 +202,7 @@ This library is intended to provide **editable starting-point templates** and pr
 
 | Document | Purpose | Status |
 |---|---|:---:|
-| Plan for Software Aspects of Certification (PSAC) | Defines the overall software certification approach and proposed means of compliance. | Added |
+| Plan for Software Aspects of Certification (PSAC) | Defines the overall software certification approach and proposed means of compliance. | Available |
 | Software Development Plan (SDP) | Defines development activities, methods, and standards. | Planned |
 | Software Verification Plan (SVP) | Defines verification activities, methods, responsibilities, and environments. | Planned |
 | Software Configuration Management Plan (SCMP) | Defines configuration control and records. | Planned |
