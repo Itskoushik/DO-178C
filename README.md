@@ -315,13 +315,9 @@ Use the official publications and applicable authority guidance as the controlli
 
 ## Disclaimer
 
-This repository is intended for educational, learning, and engineering reference purposes. The information, explanations, examples, and documentation templates provided here are intended to support technical understanding and documentation preparation.
+This repository is developed for educational, learning, and engineering reference purposes. It provides technical information, explanations, and documentation resources for registered organizations and authorized users who have access to the repository.
 
-All materials should be independently reviewed and adapted according to the requirements, standards, guidelines, and procedures applicable to the intended project or application. They should not be considered a substitute for official technical documentation, applicable regulations, or professional engineering judgment.
-
-Users are responsible for ensuring that any material they use, modify, or distribute is accurate, appropriate, and authorized for its intended purpose.
-
-Do not upload confidential, proprietary, copyrighted, or otherwise restricted information without appropriate authorization.
+The materials are intended to support knowledge sharing, technical understanding, and documentation practices. Their use should be limited to the intended purposes and access permissions of the repository.
 
 ---
 
