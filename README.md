@@ -196,25 +196,25 @@ This library is intended to provide **editable starting-point templates** and pr
 
 > **Important:** DO-178C defines objectives and life-cycle data expectations; it does not prescribe one universal Word or Excel layout for every project. A document listed here may be a project-specific supporting artifact, a combined data item, or a convenient working form. Confirm applicability and content against the official standard, approved plans, contracts, and certification approach before using it on a project.
 
-**Template status:** `Planned` = not yet added · `Available` = file is present in this repository · `Project-specific` = include or tailor when required by the project.
+**Template status:** `Planned` = not yet added · `Available` = a document file is present and linked below · `Project-specific` = include or tailor when required by the project.
 
 ## Planning
 
 | Document | Purpose | Status |
 |---|---|:---:|
-| Plan for Software Aspects of Certification (PSAC) | Defines the overall software certification approach and proposed means of compliance. | Available |
-| Software Development Plan (SDP) | Defines development activities, methods, and standards. | Planned |
-| Software Verification Plan (SVP) | Defines verification activities, methods, responsibilities, and environments. | Planned |
-| Software Configuration Management Plan (SCMP) | Defines configuration control and records. | Planned |
-| Software Quality Assurance Plan (SQAP) | Defines software quality assurance activities and records. | Planned |
+| Plan for Software Aspects of Certification (PSAC) | Defines the overall software certification approach and proposed means of compliance. | [Available](DO-178C-Documentation-Library/01_Planning/PSAC/PSAC.docx) |
+| Software Development Plan (SDP) | Defines development activities, methods, and standards. | [Available](DO-178C-Documentation-Library/01_Planning/SDP/SDP.docx) |
+| Software Verification Plan (SVP) | Defines verification activities, methods, responsibilities, and environments. | [Available](DO-178C-Documentation-Library/01_Planning/SVP/SVP.docx) |
+| Software Configuration Management Plan (SCMP) | Defines configuration control and records. | [Available](DO-178C-Documentation-Library/01_Planning/SCMP/SCMP.docx) |
+| Software Quality Assurance Plan (SQAP) | Defines software quality assurance activities and records. | [Available](DO-178C-Documentation-Library/01_Planning/SQAP/SQAP.docx) |
 
 ## Development
 
 | Document / artifact | Purpose | Status |
 |---|---|:---:|
-| Software Requirements Data | Captures high-level and low-level software requirements and applicable derived requirements. | Planned |
-| Software Design Description | Describes software architecture and detailed design information. | Planned |
-| Software Coding Standard | Defines language usage, coding rules, restrictions, and complexity guidance. | Planned |
+| Software Requirements Data | Captures high-level and low-level software requirements and applicable derived requirements. | [Available](DO-178C-Documentation-Library/02_Development/Software_Requirements/SRD.docx) |
+| Software Design Description | Describes software architecture and detailed design information. | [Available](DO-178C-Documentation-Library/02_Development/Software_Design/SDD.docx) |
+| Software Coding Standard | Defines language usage, coding rules, restrictions, and complexity guidance. | [Available](DO-178C-Documentation-Library/02_Development/Coding_Standards/SCS.docx) |
 | Requirements Review Checklist | Supports review of requirements for correctness, completeness, consistency, and verifiability. | Planned |
 | Design Review Checklist | Supports review of architecture and detailed design. | Planned |
 | Source Code Review Checklist | Supports review against requirements and coding standards. | Planned |
