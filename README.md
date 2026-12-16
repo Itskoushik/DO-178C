@@ -26,7 +26,7 @@ The repository is organized into two main sections:
 | Section | What it contains |
 |---|---|
 | **[DO-178C Overview](#do-178c-overview)** | Purpose and scope, software levels, life-cycle processes, verification concepts, and related guidance. |
-| **[Documentation Library](#documentation-library)** | Reusable document templates, checklists, example records, and guidance for adapting them to a project. |
+| **[Documentation Library](#documentation-library)** | Available editable templates for system requirements, planning, development, verification, and certification; supporting checklist, example, and reference folders are identified as placeholders when empty. |
 
 > **Scope note:** DO-178C addresses software intended for airborne systems and equipment. A ground-based test system, maintenance tool, or manufacturing test application is not automatically airborne software under DO-178C. Whether DO-178C objectives or DO-330 tool-qualification considerations apply depends on the system context, intended use, certification basis, and the credit claimed for the tool. See [Tool considerations](#tool-qualification-and-do-330).
 
@@ -192,70 +192,59 @@ For a ground-based test system or automated verification tool, do not assume tha
 
 <a id="documentation-library"></a>
 
-This library is intended to provide **editable starting-point templates** and practical reference material for preparing and maintaining software life-cycle data. Templates will be added progressively and linked from the tables below.
+This library provides editable starting-point templates and practical reference material for preparing software life-cycle data. The tables below link the document files currently present.
 
 > **Important:** DO-178C defines objectives and life-cycle data expectations; it does not prescribe one universal Word or Excel layout for every project. A document listed here may be a project-specific supporting artifact, a combined data item, or a convenient working form. Confirm applicability and content against the official standard, approved plans, contracts, and certification approach before using it on a project.
 
-**Template status:** `Planned` = not yet added · `Available` = a document file is present and linked below · `Project-specific` = include or tailor when required by the project.
 
-## Planning
+## Available document templates
 
-| Document | Purpose | Status |
-|---|---|:---:|
-| Plan for Software Aspects of Certification (PSAC) | Defines the overall software certification approach and proposed means of compliance. | [Available](DO-178C-Documentation-Library/01_Planning/PSAC/PSAC.docx) |
-| Software Development Plan (SDP) | Defines development activities, methods, and standards. | [Available](DO-178C-Documentation-Library/01_Planning/SDP/SDP.docx) |
-| Software Verification Plan (SVP) | Defines verification activities, methods, responsibilities, and environments. | [Available](DO-178C-Documentation-Library/01_Planning/SVP/SVP.docx) |
-| Software Configuration Management Plan (SCMP) | Defines configuration control and records. | [Available](DO-178C-Documentation-Library/01_Planning/SCMP/SCMP.docx) |
-| Software Quality Assurance Plan (SQAP) | Defines software quality assurance activities and records. | [Available](DO-178C-Documentation-Library/01_Planning/SQAP/SQAP.docx) |
+The links below point to files currently present in the repository. A template is a starting point for project-controlled life-cycle data; its presence does not indicate project completion or approval.
 
-## Development
+### System engineering
 
-| Document / artifact | Purpose | Status |
-|---|---|:---:|
-| Software Requirements Data | Captures high-level and low-level software requirements and applicable derived requirements. | [Available](DO-178C-Documentation-Library/02_Development/Software_Requirements/SRD.docx) |
-| Software Design Description | Describes software architecture and detailed design information. | [Available](DO-178C-Documentation-Library/02_Development/Software_Design/SDD.docx) |
-| Software Coding Standard | Defines language usage, coding rules, restrictions, and complexity guidance. | [Available](DO-178C-Documentation-Library/02_Development/Coding_Standards/SCS.docx) |
-| Requirements Review Checklist | Supports review of requirements for correctness, completeness, consistency, and verifiability. | Planned |
-| Design Review Checklist | Supports review of architecture and detailed design. | Planned |
-| Source Code Review Checklist | Supports review against requirements and coding standards. | Planned |
+| Document | Purpose | File |
+|---|---|---|
+| System Requirements | Captures system-level requirements and their records. | [DOCX](DO-178C-Documentation-Library/00_System_Engineering/System_Requirements/System%20Requirements.docx) |
 
-## Verification
+### Planning
 
-| Document / artifact | Purpose | Status |
-|---|---|:---:|
-| Verification Case Specification | Defines verification cases, inputs, expected results, and requirement links. | Planned |
-| Verification Procedure | Defines repeatable step-by-step execution instructions. | Planned |
-| Verification Results | Records actual results, pass/fail status, configuration, anomalies, and evidence. | Planned |
-| Requirements Traceability Matrix (RTM) | Tracks traceability between requirements and verification cases/results. | Planned |
-| Structural Coverage Analysis Report | Records applicable structural coverage analysis and disposition of uncovered code. | Planned |
-| Data / Control Coupling Analysis | Records applicable coupling analysis and verification evidence. | Planned |
-| Verification Review Checklist | Supports review of verification cases, procedures, results, and reports. | Planned |
+| Document | Purpose | File |
+|---|---|---|
+| Plan for Software Aspects of Certification (PSAC) | Defines the overall software certification approach. | [DOCX](DO-178C-Documentation-Library/01_Planning/PSAC/Plan%20for%20Software%20Aspects%20of%20Certification.docx) |
+| Software Development Plan (SDP) | Defines development processes, standards adoption, and development environment. | [DOCX](DO-178C-Documentation-Library/01_Planning/SDP/Software%20Development%20Plan.docx) |
+| Software Verification Plan (SVP) | Defines verification organization, independence, strategy, methods, environment, and transitions. | [DOCX](DO-178C-Documentation-Library/01_Planning/SVP/Software%20Verification%20Plan.docx) |
+| Software Configuration Management Plan (SCMP) | Defines configuration identification, baselines, change/problem control, status accounting, archive, and release. | [DOCX](DO-178C-Documentation-Library/01_Planning/SCMP/Software%20Configuration%20Management%20Plan.docx) |
+| Software Quality Assurance Plan (SQAP) | Defines SQA authority, independence, monitoring, audits, corrective-action oversight, and supplier quality oversight. | [DOCX](DO-178C-Documentation-Library/01_Planning/SQAP/Software%20Quality%20Assurance%20Plan.docx) |
 
-## Configuration management
+### Development
 
-| Document / artifact | Purpose | Status |
-|---|---|:---:|
-| Software Configuration Index (SCI) | Identifies the software product and the applicable configuration items and versions. | Planned |
-| Change Request | Records a proposed change, its rationale, impact, review, and approval. | Planned |
-| Problem Report | Records a problem, affected configuration item, investigation, correction, and closure. | Planned |
-| Configuration Status Record | Tracks versions, baselines, changes, and implementation status. | Planned |
-| Software Release Record | Records the contents and identification of a released software baseline. | Project-specific |
+| Document | Purpose | File |
+|---|---|---|
+| Software Requirements Standard | Defines requirements development, notation, attributes, quality, traceability, and derived-requirement rules. | [DOCX](DO-178C-Documentation-Library/02_Development/Software_Requirements/Software_Requirements_Standard.docx) |
+| Software Requirement Data (SRD) | Contains the software high-level requirements and their allocation and traceability. | [DOCX](DO-178C-Documentation-Library/02_Development/Software_Requirements/Software%20Requirement%20Data.docx) |
+| Software Design Standard | Defines design methods, architecture rules, design constraints, and design-tool rules. | [DOCX](DO-178C-Documentation-Library/02_Development/Software_Design/Software_Design_Standard/Software%20Design%20Standard.docx) |
+| Software Design Description (SDD) | Contains the software architecture, low-level requirements, interfaces, and detailed design. | [DOCX](DO-178C-Documentation-Library/02_Development/Software_Design/Software_Design_Description/Software%20Design%20Description.docx) |
+| Software Code Standard (SCS) | Defines programming-language, source-code, implementation, and coding-tool rules. | [DOCX](DO-178C-Documentation-Library/02_Development/Coding_Standards/Software%20Code%20Standard.docx) |
 
-## Quality assurance
+### Verification
 
-| Document / artifact | Purpose | Status |
-|---|---|:---:|
-| SQA Audit Checklist | Supports checks of compliance with approved plans and standards. | Planned |
-| SQA Audit / Review Report | Records audit scope, findings, evidence, and corrective-action status. | Planned |
-| Process Compliance Record | Records monitoring of software life-cycle process compliance. | Planned |
-| Non-compliance / Corrective Action Record | Tracks process deviations and their resolution. | Planned |
+| Document | Purpose | File |
+|---|---|---|
+| Software Verification Case and Procedure (SVCP) | Defines review/analysis procedures and HLT/LLT test cases and procedures. | [DOCX](DO-178C-Documentation-Library/03_Verification/Verification_Case_and_Procedure/SVCP.docx) |
+| Software Verification Results (SVR) | Records review, analysis, and test outcomes, evidence references, discrepancies, and completion status. | [DOCX](DO-178C-Documentation-Library/03_Verification/Test_Results/Software%20Verification%20Results.docx) |
 
-## Certification data
+### Certification
 
-| Document / artifact | Purpose | Status |
-|---|---|:---:|
-| Software Accomplishment Summary (SAS) | Summarizes the software product, life-cycle activities, and compliance status at completion. | Planned |
-| Software Life-Cycle Data Index | Provides a project-specific index of required and submitted life-cycle data. | Project-specific |
+| Document | Purpose | File |
+|---|---|---|
+| Software Accomplishment Summary (SAS) | Summarizes the software product, life-cycle activities, and compliance status. | [DOCX](DO-178C-Documentation-Library/06_Certification/Software_Accomplishment_Summary/Software%20Accomplishment%20Summary.docx) |
+
+Other configuration-management, SQA, checklist, analysis, reference, and example folders currently contain no additional document files. Their contents remain planned or project-specific.
+
+## Documentation coordination
+
+For the category-by-category file list, see the [Documentation Library README](DO-178C-Documentation-Library/README.md).
 
 ## Template design conventions
 
@@ -275,28 +264,22 @@ A blank template is not evidence that an objective has been satisfied. The proje
 
 ## Repository structure
 
-The following is the intended organization. Directories and files will become active as templates and reference pages are added.
+The current repository is organized as follows; placeholder folders are retained for supporting materials that do not yet have document files.
 
 ```text
 DO-178C/
-├── README.md
-├── do178c/
-│   ├── overview.md
-│   ├── software-levels.md
-│   ├── life-cycle-processes.md
-│   ├── verification.md
-│   └── related-guidance.md
-├── documentation/
-│   ├── planning/
-│   ├── development/
-│   ├── verification/
-│   ├── configuration-management/
-│   ├── quality-assurance/
-│   └── certification/
-├── examples/
-│   └── README.md
-└── references/
-    └── README.md
+|-- README.md
+|-- DO-178C-Documentation-Library/
+    |-- 00_System_Engineering/
+    |-- 01_Planning/
+    |-- 02_Development/
+    |-- 03_Verification/
+    |-- 04_Configuration_Management/
+    |-- 05_Quality_Assurance/
+    |-- 06_Certification/
+    |-- 07_Reference_Materials/
+    |-- 08_Examples/
+    `-- README.md
 ```
 
 ---
